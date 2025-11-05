@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Pokémon</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #6dd5fa, #2980b9);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            margin-top: 40px;
+        }
+        form {
+            margin: 30px auto;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #e67e22;
+        }
+        .pokemon-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            display: inline-block;
+            text-align: center;
+            margin-top: 30px;
+        }
+        img {
+            width: 150px;
+            height: 150px;
+        }
+        a {
+            color: #fff;
+            text-decoration: none;
+            background-color: #27ae60;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        a:hover {
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Buscar Pokémon</h1>
+    <form method="POST">
+        <input type="text" name="nombre" placeholder="Ejemplo: pikachu" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if pokemon %}
+        <div class="pokemon-card">
+            <h2>{{ pokemon.name | capitalize }}</h2>
+            <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+            <p><strong>Tipo:</strong> {{ pokemon.type }}</p>
+            <p><strong>Peso:</strong> {{ pokemon.weight }} kg</p>
+            <p><strong>Habilidades:</strong> {{ pokemon.abilities }}</p>
+        </div>
+    {% elif error %}
+        <h3>{{ error }}</h3>
+    {% endif %}
+
+    <a href="/">Cerrar sesión</a>
+</body>
+</html>

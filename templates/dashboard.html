@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Pokémon</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .contenedor {
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ffcc00;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ff9900;
+        }
+        img {
+            width: 200px;
+            height: 200px;
+        }
+        a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>👋 Bienvenido, {{ usuario }}</h1>
+        <form method="POST">
+            <input type="text" name="nombre" placeholder="Ingresa nombre de Pokémon" required>
+            <button type="submit">Buscar</button>
+        </form>
+
+        {% if datos_pokemon %}
+            {% if datos_pokemon == "No se encontró el Pokémon" %}
+                <p>{{ datos_pokemon }}</p>
+            {% else %}
+                <h2>{{ datos_pokemon.name | capitalize }}</h2>
+                <img src="{{ datos_pokemon.sprites.front_default }}" alt="Pokémon">
+                <p>Altura: {{ datos_pokemon.height }}</p>
+                <p>Peso: {{ datos_pokemon.weight }}</p>
+            {% endif %}
+        {% endif %}
+
+        <br>
+        <a href="/logout">Cerrar sesión</a>
+    </div>
+    <h3>🕓 Historial de búsquedas:</h3>
+<ul>
+  {% for item in historial %}
+    <li>{{ item.termino }}</li>
+  {% endfor %}
+</ul>
+
+</body>
+</html>
